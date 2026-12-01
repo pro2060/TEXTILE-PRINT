@@ -7,7 +7,7 @@ import json, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 AUTO = os.path.join(ROOT, "images", "auto")
-SECTIONS = ["pillows", "curtains", "tablecloths", "runners", "rugs", "clocks", "tapestry"]
+SECTIONS = ["pillows", "duvet", "curtains", "tablecloths", "runners", "rugs", "clocks", "tapestry"]
 EXT = (".jpg", ".jpeg", ".png", ".webp")
 
 out = {}

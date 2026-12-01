@@ -8,6 +8,7 @@ Showcase website for custom-printed home textiles, with ordering through WhatsAp
 | Folder (`images/auto/...`) | القسم | Section |
 |---|---|---|
 | `pillows` | أغطية وسائد | Pillow covers |
+| `duvet` | اغطية اللحافات | Duvet / quilt covers |
 | `curtains` | ستائر | Curtains |
 | `tablecloths` | مفارش | Tablecloths |
 | `runners` | رنرز | Runners |
@@ -30,6 +31,7 @@ Rules:
 
 ## Site files
 - `images/site/hero.jpg` : header image
+- `images/site/cats/<section>.jpg` : cover image of each section card on the home page (replace the file with the same name to change it)
 - `images/site/logo.png` : drop the logo here (transparent PNG); it replaces the text logo automatically
 
 ## Deploy
