@@ -3,9 +3,9 @@
 Showcase website for custom-printed home textiles, with ordering through WhatsApp.
 موقع عرض للأقمشة المطبوعة للمنزل، والطلب عن طريق واتساب.
 
-## Sections | الأقسام (image folders)
+## Sections | الأقسام
 
-| Folder (`images/auto/...`) | القسم | Section |
+| Folder | القسم | Section |
 |---|---|---|
 | `pillows` | أغطية وسائد | Pillow covers |
 | `duvet` | اغطية اللحافات | Duvet / quilt covers |
@@ -17,26 +17,35 @@ Showcase website for custom-printed home textiles, with ordering through WhatsAp
 | `tapestry` | تابسترى | Fabric tapestry |
 
 ## Adding images | رفع الصور
-1. Upload the image into its folder, e.g. `images/auto/pillows/pillows-001.jpg`.
-   File name = `<folder>-<number>.jpg` (the number is a sequence: 001, 002, 003 ...).
-2. Optional: add a text file with the same name, e.g. `pillows-001.txt`
-   (first line = title, the rest = description).
-3. GitHub Actions rebuilds `images/index.json` automatically (about 1 minute). Nothing else to edit.
+
+Upload each image to the matching section folder in the repository. Both the simple root folder and the original automatic folder work. For clocks, for example, either path is accepted:
+
+- `clocks/clocks-013.jpg`
+- `images/auto/clocks/clocks-013.jpg`
+
+The same applies to other sections (for example `pillows/pillows-002.jpg`). The site accepts `.jpg`, `.jpeg`, `.png`, and `.webp`. Use the section name followed by a hyphen and a number, such as `clocks-013.jpg`.
+
+After you commit the upload to the `main` branch, GitHub Actions automatically copies images from supported section folders into the website's image folder, rebuilds `images/index.json`, and publishes the update. You do not need to edit the index or website code.
+
+Optional: add a text file with the same name (for example `clocks-013.txt`): first line = title, remaining lines = description.
 
 Rules:
-- 12 images per page, pagination is automatic.
+- 12 images per page; pagination is automatic.
 - The highest number in each section carries the "جديد" badge and is shown first.
-- Without a txt file the name is automatic (e.g. "ستائر 003").
+- Without a txt file, the title is generated automatically (for example "ساعات مطبوعة 013").
 - Recommended image size: about 1200px wide, under 300 KB.
 
 ## Site files
-- `images/site/hero.jpg` : header image
-- `images/site/cats/<section>.jpg` : cover image of each section card on the home page (replace the file with the same name to change it)
-- `images/site/logo.png` : drop the logo here (transparent PNG); it replaces the text logo automatically
+
+- `images/site/hero.jpg`: header image
+- `images/site/cats/<section>.jpg`: cover image for each section card on the home page
+- `images/site/logo.png`: transparent PNG logo, displayed instead of the text logo
 
 ## Deploy
+
 Settings → Pages → Deploy from a branch → `main` / `(root)`.
-Also: Settings → Actions → General → Workflow permissions → **Read and write permissions**.
+The image workflow needs Actions write permission; it is declared in the workflow file.
 
 ## Security
+
 Do not commit passwords or API keys. This project does not need any.
