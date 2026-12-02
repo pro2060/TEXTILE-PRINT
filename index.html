@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -118,6 +120,13 @@ footer a{color:#5fe3d8}
 <footer>TEXTILE PRINT • <a href="https://wa.me/201276593304">01276593304</a> • proart4decor@gmail.com</footer>
 <div class="lb" id="lb"><img id="li" alt=""></div>
 <script>
+/* قايمة الصور بتتولّد وقت بناء GitHub Pages (Jekyll) من الفولدرات نفسها - مش محتاجة Actions */
+var FILES=[
+{%- assign exts = ".jpg,.jpeg,.png,.webp,.JPG,.JPEG,.PNG,.WEBP" | split: "," -%}
+{%- for f in site.static_files -%}{%- if exts contains f.extname -%}"{{ f.path }}",{%- endif -%}{%- endfor -%}
+];
+</script>
+<script>
 var WA='201276593304',PER=12;
 /* key = اسم الفولدر داخل images/auto  */
 var CATS=[
@@ -160,7 +169,7 @@ function section(k){
   else soon.style.display='none';
   var top=items.length?items[items.length-1].num:0;
   items.slice((page-1)*PER,page*PER).forEach(function(it,i){
-    var code=it.file.replace(/\.[^.]+$/,''),name=it.title||(c[1]+' '+String(it.num).padStart(3,'0')),src='images/auto/'+k+'/'+it.file;
+    var code=it.file.replace(/\.[^.]+$/,''),name=it.title||(c[1]+' '+String(it.num).padStart(3,'0')),src=it.src||('images/auto/'+k+'/'+it.file);
     var d=document.createElement('div');d.className='c';d.style.transitionDelay=((i+1)*70)+'ms';
     d.innerHTML='<div class="glow"></div>'+(it.num===top&&it.num>0?'<span class="badge">جديد</span>':'')+'<div class="ph g2"><img loading="lazy" src="'+src+'" alt=""></div><h3></h3><p></p><a class="wa" target="_blank" rel="noopener">اطلب الآن</a>';
     d.querySelector('h3').textContent=name;d.querySelector('p').textContent=it.desc||'';
@@ -186,7 +195,22 @@ window.addEventListener('hashchange',route);
   b.onclick=function(){go(n[0]);if(n[0]==='')document.getElementById('cats').scrollIntoView()};tabs.appendChild(b)});
 q.oninput=function(){if(cur)go('');home()};
 document.getElementById('lb').onclick=function(){this.classList.remove('on')};
-fetch('images/index.json?v='+Date.now()).then(function(r){return r.json()}).then(function(j){DATA=j}).catch(function(){DATA={}}).then(route);
+function fromFiles(){var out={},all=(typeof FILES!=='undefined'&&FILES)||[];
+  CATS.forEach(function(c){var k=c[0],re=new RegExp('^'+k+'-(\\d+)\\.(jpe?g|png|webp)$','i'),seen={};
+    all.forEach(function(p){if(p.indexOf('/images/site/')===0)return;
+      var n=p.split('/').pop(),m=re.exec(n);if(!m)return;
+      var key=n.toLowerCase(),canon=p==='/images/auto/'+k+'/'+n;
+      if(!seen[key]||canon)seen[key]={file:n,num:parseInt(m[1],10),title:'',desc:'',src:p.replace(/^\//,'')}});
+    out[k]=Object.keys(seen).map(function(x){return seen[x]}).sort(function(a,b){return a.num-b.num||a.file.localeCompare(b.file)})});
+  return out}
+function count(o){var t=0;for(var k in o)t+=o[k].length;return t}
+DATA=fromFiles();
+/* العناوين/الوصف الاختيارية (ملفات txt) من index.json - لو فشل التحميل الصور تفضل ظاهرة */
+fetch('images/index.json?v='+Date.now()).then(function(r){return r.json()}).then(function(j){
+  if(!count(DATA)){DATA=j;return}
+  var hit=false;for(var k in DATA)DATA[k].forEach(function(it){((j[k]||[]).filter(function(x){return x.file===it.file})).forEach(function(x){if(x.title||x.desc){it.title=x.title;it.desc=x.desc;hit=true}})});
+  if(hit)route()}).catch(function(){});
+route();
 </script>
 </body>
 </html>
