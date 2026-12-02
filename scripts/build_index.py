@@ -61,7 +61,7 @@ for sec in SECTIONS:
                 title = lines[0].strip()
                 desc = " ".join(line.strip() for line in lines[1:]).strip()
         items.append({"file": name, "num": num, "title": title, "desc": desc})
-    items.sort(key=lambda item: (-item["num"], item["file"].lower()))
+    items.sort(key=lambda item: (item["num"], item["file"].lower()))
     out[sec] = items
 
 path = os.path.join(ROOT, "images", "index.json")
