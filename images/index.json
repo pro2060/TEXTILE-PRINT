@@ -1,10 +1,26 @@
 {
- "pillows": [],
- "duvet": [],
- "curtains": [],
- "tablecloths": [],
- "runners": [],
- "rugs": [],
- "clocks": [],
- "tapestry": []
+ "pillows": [
+  {"file":"pillows-001.jpg","num":1,"title":"","desc":""}
+ ],
+ "duvet": [
+  {"file":"duvet-001.jpg","num":1,"title":"","desc":""}
+ ],
+ "curtains": [
+  {"file":"curtains-001.jpg","num":1,"title":"","desc":""}
+ ],
+ "tablecloths": [
+  {"file":"tablecloths-001.jpg","num":1,"title":"","desc":""}
+ ],
+ "runners": [
+  {"file":"runners-001.jpg","num":1,"title":"","desc":""}
+ ],
+ "rugs": [
+  {"file":"rugs-001.jpg","num":1,"title":"","desc":""}
+ ],
+ "clocks": [
+  {"file":"clocks-001.jpg","num":1,"title":"","desc":""}
+ ],
+ "tapestry": [
+  {"file":"tapestry-001.jpg","num":1,"title":"","desc":""}
+ ]
 }
