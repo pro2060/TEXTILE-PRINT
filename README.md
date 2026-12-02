@@ -31,7 +31,7 @@ Optional: add a text file with the same name (for example `clocks-013.txt`): fir
 
 Rules:
 - 12 images per page; pagination is automatic.
-- The highest number in each section carries the "جديد" badge and is shown first.
+- Images stay in number order: 001–012 on page 1, 013–024 on page 2, and so on. The highest number carries the "جديد" badge wherever it appears.
 - Without a txt file, the title is generated automatically (for example "ساعات مطبوعة 013").
 - Recommended image size: about 1200px wide, under 300 KB.
 
