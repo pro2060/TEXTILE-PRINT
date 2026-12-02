@@ -186,7 +186,7 @@ window.addEventListener('hashchange',route);
   b.onclick=function(){go(n[0]);if(n[0]==='')document.getElementById('cats').scrollIntoView()};tabs.appendChild(b)});
 q.oninput=function(){if(cur)go('');home()};
 document.getElementById('lb').onclick=function(){this.classList.remove('on')};
-fetch('images/index.json').then(function(r){return r.json()}).then(function(j){DATA=j}).catch(function(){DATA={}}).then(route);
+fetch('images/index.json?v='+Date.now()).then(function(r){return r.json()}).then(function(j){DATA=j}).catch(function(){DATA={}}).then(route);
 </script>
 </body>
 </html>
