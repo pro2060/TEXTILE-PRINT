@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "images/auto/**"
+      - "images/index.json"
+      - "scripts/build_index.py"
+      - ".github/workflows/rebuild-image-index.yml"
   workflow_dispatch:
 
 concurrency:
