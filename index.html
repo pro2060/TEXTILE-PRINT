@@ -139,6 +139,14 @@ footer a{color:#5fe3d8}
 .policy-copy{font-size:.94rem}.policy-copy li+li{margin-top:.35rem}
 @media(max-width:920px){.offer-card.offer-rotate{grid-template-columns:1fr 1fr}.offer-rotate .offer-tiers{grid-column:1/-1}}
 @media(max-width:560px){header{gap:.35rem}.shop-head-actions{gap:.3rem}.shop-head-actions .wa,.shop-head-actions .shop-btn{padding:.35rem .53rem;font-size:.79rem}.offer-card.offer-rotate{grid-template-columns:1fr}.offer-photo img{aspect-ratio:16/10}.cart-details{grid-template-columns:1fr}.cart-row{gap:.35rem}}
+
+.clock-flash{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);max-width:940px;border-inline-start-color:#ac4d38}
+.clock-flash h3{font-size:clamp(1.25rem,3.5vw,1.72rem);margin:0}
+.clock-flash .clock-tag{display:inline-block;background:#8f3526;color:#fff;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.08em;padding:.18rem .65rem;margin:0 0 .35rem}
+.clock-flash .clock-code{font-size:.8rem;margin:.15rem 0 .55rem}
+.clock-flash .clock-foot{margin:.48rem 0 0;font-size:.79rem}
+.clock-flash .wa{background:#0b726a;color:white}
+@media(max-width:650px){.clock-flash{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -161,9 +169,8 @@ footer a{color:#5fe3d8}
 </div>
 <main id="cats">
   <div id="home">
-    <section class="offer-card offer-rotate" aria-labelledby="offer-title">
-      <figure class="offer-photo"><img id="promo-photo" width="700" height="525" alt="تصميم مختار من أغطية وسائد TEXTILE PRINT" loading="lazy" decoding="async" fetchpriority="low"></figure>
-      <div><h2 id="offer-title">عرض متجدد · خصم على المنتجات</h2><div class="offer-timer">الصورة التالية بعد <strong id="promo-hours" dir="ltr">٦</strong> ساعة</div><p>صورة مختلفة كل ٦ ساعات. الخصم على إجمالي المنتجات قبل الشحن.</p><a class="wa" id="view-pillow-prices" href="#pillows">شوف المنتج في العرض</a></div>
+    <section class="offer-card" aria-labelledby="offer-title">
+      <div><h2 id="offer-title">خصم على إجمالي المنتجات</h2><p>الخصم بيتحسب قبل الشحن، وتكلفة الشحن بتتحسب منفصلة.</p><a class="wa" id="view-pillow-prices" href="#pillows">شوف أسعار أغطية الوسائد</a></div>
       <div class="offer-tiers"><div><strong>خصم ١٠٪</strong><span>للأقل من ١٠٬٠٠٠ جنيه</span></div><div><strong>خصم ٢٠٪</strong><span>من ١٠٬٠٠٠ جنيه فأكثر</span></div></div>
     </section>
     <h2>أقسامنا</h2>
@@ -192,7 +199,19 @@ footer a{color:#5fe3d8}
         <div><dt id="pillow-rate"></dt><dd id="pillow-discount"></dd></div>
         <div><dt>الإجمالي بعد الخصم بدون الشحن</dt><dd id="pillow-total"></dd></div>
       </dl>
-      <div class="shop-actions"><button class="shop-btn shop-primary" type="button" id="cart-add">ضيف للسلة</button><a class="shop-btn" id="pillow-send" target="_blank" rel="noopener" hidden>اطلب الصنف ده على واتساب</a></div><p id="cart-add-status" class="cart-status" role="status"></p>
+      <div class="shop-actions"><button class="shop-btn shop-primary" type="button" id="cart-add">ضيف للسلة</button><a class="shop-btn" id="pillow-send" target="_blank" rel="noopener" hidden>اطلب الصنف ده على واتساب</a><a class="shop-btn" id="duvet-custom" target="_blank" rel="noopener" hidden>اطلب مقاس خاص</a></div><p id="cart-add-status" class="cart-status" role="status"></p>
+    </section>
+    <section class="offer-card clock-flash" id="clock-flash" aria-labelledby="clock-flash-title" hidden>
+      <figure class="offer-photo"><img id="promo-photo" width="640" height="480" alt="تصميم ساعة حائط مطبوعة" loading="lazy" decoding="async" fetchpriority="low"></figure>
+      <div>
+        <p class="clock-tag" lang="en" dir="ltr">FLASH SALE</p>
+        <h3 id="clock-flash-title">خصم ٣٠٪ على الساعات المطبوعة</h3>
+        <p><strong>قطعة واحدة لكل عميل.</strong> التصميم المعروض بيتغيّر كل ٦ ساعات.</p>
+        <div class="offer-timer">التصميم التالي بعد <strong id="promo-hours" dir="ltr">٦</strong> ساعة</div>
+        <p id="promo-code" class="clock-code"></p>
+        <a class="wa" id="promo-wa" target="_blank" rel="noopener" hidden>اطلب الساعة بالخصم على واتساب</a>
+        <p class="clock-foot">السعر بعد الخصم والشحن بيتأكدوا على واتساب قبل الدفع.</p>
+      </div>
     </section>
     <div class="grid" id="pg"></div>
     <div class="soon" id="soon" style="display:none"></div>
@@ -237,7 +256,7 @@ var WA='201276593304',PER=12;
 /* key = اسم الفولدر داخل images/auto  */
 var CATS=[
  ["pillows","اغطية وسائد","مقاسات متعددة بتصميمات مطبوعة","🛋️","g1"],
- ["duvet","اغطية اللحافات","أطقم وأغطية لحاف بتصميمات مطبوعة","🛏️","g8"],
+ ["duvet","اغطية اللحافات","أغطية لحاف مطبوعة، أي تصميم بأي مقاس حسب الطلب","🛏️","g8"],
  ["curtains","ستائر","ستائر مطبوعة بتصاميم عصرية","🪟","g2"],
  ["tablecloths","مفارش","مفارش سفرة وترابيزة مطبوعة","🍽️","g3"],
  ["runners","رنرز","رنرز مطبوع للسفرة والتسريحة","🧵","g4"],
@@ -252,7 +271,7 @@ function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 
 /* قائمة الأسعار بالجنيه؛ حساب المبالغ بالقروش لتجنب أخطاء التقريب. */
 var PILLOW_PACKS=[{count:1,price:280,label:'غطاء واحد'},{count:2,price:550,label:'غطاءان'},{count:4,price:1100,label:'٤ أغطية'}];
-var SALE_PACKS=Object.assign({pillows:PILLOW_PACKS},{"tablecloths":[{"count":1,"price":611,"label":"مفرش ١٤٠ × ١٤٠ سم"}],"tapestry":[{"count":1,"price":1222,"label":"معلّقة ١٤٠ × ٣٠٠ سم"},{"count":1,"price":936,"label":"معلّقة ١٤٠ × ٢٢٠ سم"}],"runners":[{"count":1,"price":182,"label":"رنر ٣٣ × ١٠٠ سم"},{"count":1,"price":247,"label":"رنر ٣٣ × ١٧٥ سم"},{"count":1,"price":286,"label":"رنر ٣٣ × ٢٢٥ سم"},{"count":1,"price":351,"label":"رنر ٣٣ × ٣٠٠ سم"}],"curtains":[{"count":1,"price":884,"label":"ستارة ١٨٠ × ١٤٠ سم"},{"count":1,"price":2483,"label":"ستارة ٢٨٠ × ١٤٠ سم (باك قطعتين)"}]});
+var SALE_PACKS=Object.assign({pillows:PILLOW_PACKS},{"tablecloths":[{"count":1,"price":611,"label":"مفرش ١٤٠ × ١٤٠ سم"}],"tapestry":[{"count":1,"price":1222,"label":"معلّقة ١٤٠ × ٣٠٠ سم"},{"count":1,"price":936,"label":"معلّقة ١٤٠ × ٢٢٠ سم"}],"runners":[{"count":1,"price":182,"label":"رنر ٣٣ × ١٠٠ سم"},{"count":1,"price":247,"label":"رنر ٣٣ × ١٧٥ سم"},{"count":1,"price":286,"label":"رنر ٣٣ × ٢٢٥ سم"},{"count":1,"price":351,"label":"رنر ٣٣ × ٣٠٠ سم"}],"curtains":[{"count":1,"price":884,"label":"ستارة ١٨٠ × ١٤٠ سم"},{"count":1,"price":2483,"label":"ستارة ٢٨٠ × ١٤٠ سم (باك قطعتين)"}],"duvet":[{"count":1,"price":1882.5,"label":"غطاء لحاف ٢٠٠ × ١٣٥ سم"},{"count":1,"price":2430,"label":"غطاء لحاف ٢٠٠ × ٢٠٠ سم"},{"count":1,"price":2868.75,"label":"غطاء لحاف ٢٢٠ × ٢٢٠ سم"},{"count":1,"price":3585,"label":"غطاء لحاف ٢٦٠ × ٢٤٠ سم"}]});
 function salesDiscount(subtotalInPiastres){
   if(!Number.isSafeInteger(subtotalInPiastres)||subtotalInPiastres<0)throw new RangeError('Invalid subtotal');
   var rate=subtotalInPiastres===0?0:subtotalInPiastres>=1000000?20:10;
@@ -263,7 +282,7 @@ var txNum=new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2});
 function money(pi){return txNum.format(pi/100)+' ج.م';}
 var packIndex=0,selectedPillow=null,quoteCategory='pillows';
 var pillowBox=document.getElementById('pillow-order'),pillowQty=document.getElementById('pillow-quantity');
-var pillowPacks=document.getElementById('pillow-packages'),pillowSend=document.getElementById('pillow-send');
+var pillowPacks=document.getElementById('pillow-packages'),pillowSend=document.getElementById('pillow-send'),duvetCustom=document.getElementById('duvet-custom');
 
 function setupQuote(k){
   if(!SALE_PACKS[k]||!cat(k)){pillowBox.hidden=true;return;}
@@ -275,7 +294,7 @@ function setupQuote(k){
   selectedPillow=null;
   pillowQty.value='1';
   document.getElementById('pillow-title').textContent=isPillow?'أسعار أغطية الوسائد':'أسعار ومقاسات: '+cat(k)[1];
-  document.getElementById('quote-unit-note').textContent=isPillow?'الأسعار للغطاء فقط، قبل الخصم والشحن.':'الأسعار للمقاسات المعروضة، قبل الخصم والشحن.';
+  document.getElementById('quote-unit-note').textContent=isPillow?'الأسعار للغطاء فقط، قبل الخصم والشحن.':k==='duvet'?'أي تصميم ممكن يتنفّذ بأي مقاس حسب الطلب. الأسعار المعروضة للمقاسات القياسية قبل الخصم والشحن؛ المقاسات الخاصة تُسعَّر على واتساب.':'الأسعار للمقاسات المعروضة، قبل الخصم والشحن.';
   document.getElementById('quote-quantity-label').textContent=isPillow?'عدد الباقات':'الكمية (عدد الوحدات)';
   pillowPacks.textContent='';
   SALE_PACKS[k].forEach(function(p,i){
@@ -290,6 +309,13 @@ function setupQuote(k){
 function renderPillowQuote(){
   var pack=SALE_PACKS[quoteCategory][packIndex],n=pillowQty.valueAsNumber,isPillow=quoteCategory==='pillows';
   var valid=Number.isInteger(n)&&n>=1&&n<=1000;
+  duvetCustom.hidden=quoteCategory!=='duvet';
+  if(!duvetCustom.hidden){
+    var custom=['عايز غطاء لحاف من TEXTILE PRINT بمقاس حسب الطلب.'];
+    if(selectedPillow)custom.push('كود التصميم: '+selectedPillow.code);
+    custom.push('المقاس المطلوب (سم): ','برجاء تأكيد السعر والشحن.');
+    duvetCustom.href=wa(custom.join('\n'));
+  }else duvetCustom.removeAttribute('href');
   [].forEach.call(pillowPacks.children,function(b,i){b.setAttribute('aria-pressed',String(i===packIndex));});
   document.getElementById('pillow-selected').textContent=selectedPillow?'التصميم المختار: '+selectedPillow.name+' ('+selectedPillow.code+')':'تقدر تختار تصميم من الصور تحت.';
   document.getElementById('pillow-summary').hidden=!valid;
@@ -313,18 +339,19 @@ function renderPillowQuote(){
 pillowQty.addEventListener('input',renderPillowQuote);
 document.getElementById('view-pillow-prices').addEventListener('click',function(e){
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();go(SHOP_PROMO.category);requestAnimationFrame(function(){document.getElementById('cats').scrollIntoView();});
+  e.preventDefault();go('pillows');requestAnimationFrame(function(){document.getElementById('cats').scrollIntoView();});
 });
 setupQuote('pillows');pillowBox.hidden=true;
 
 
 /* خزن السلة محليًا، وأعد احتساب السعر من قائمة الموقع عند كل فتح. */
 var SHOP_CART_KEY='textile-print-cart-v1',SHOP_HOUR=3600000,SHOP_WINDOW=6*SHOP_HOUR;
-var SHOP_PROMO={category:'pillows',photos:['images/offers/slide-1.webp','images/offers/slide-2.webp','images/offers/slide-3.webp','images/offers/slide-4.webp']};
+var SHOP_PROMO={"category":"clocks","discount":30,"limit":1,"photos":[{"code":"clocks-001","src":"images/offers/clocks/clock-001.webp"},{"code":"clocks-002","src":"images/offers/clocks/clock-002.webp"},{"code":"clocks-003","src":"images/offers/clocks/clock-003.webp"},{"code":"clocks-004","src":"images/offers/clocks/clock-004.webp"},{"code":"clocks-005","src":"images/offers/clocks/clock-005.webp"},{"code":"clocks-006","src":"images/offers/clocks/clock-006.webp"},{"code":"clocks-007","src":"images/offers/clocks/clock-007.webp"},{"code":"clocks-008","src":"images/offers/clocks/clock-008.webp"},{"code":"clocks-009","src":"images/offers/clocks/clock-009.webp"},{"code":"clocks-010","src":"images/offers/clocks/clock-010.webp"},{"code":"clocks-011","src":"images/offers/clocks/clock-011.webp"},{"code":"clocks-012","src":"images/offers/clocks/clock-012.webp"},{"code":"clocks-013","src":"images/offers/clocks/clock-013.webp"}]};
 var cartDialog=document.getElementById('shop-cart'),cartRows=document.getElementById('cart-rows');
 var cartWA=document.getElementById('cart-wa'),cartCity=document.getElementById('cart-city'),cartMemo=document.getElementById('cart-memo');
 var cartNotice=document.getElementById('cart-status'),cartManual=document.getElementById('manual-order-text');
 var cartAddStatus=document.getElementById('cart-add-status'),cartPromoImage=document.getElementById('promo-photo');
+var clockFlash=document.getElementById('clock-flash'),promoWA=document.getElementById('promo-wa');
 var cartLines=[],cartText='',lastPromoSlot=null;
 function briefField(v,max){return typeof v==='string'?v.replace(/\s+/g,' ').trim().slice(0,max):'';}
 function pricedGroup(k){return Object.prototype.hasOwnProperty.call(SALE_PACKS,k)&&cat(k)?SALE_PACKS[k]:null;}
@@ -439,11 +466,19 @@ function offerClock(now,images){
 }
 function updateOffer(){
   var o=offerClock(Date.now(),SHOP_PROMO.photos.length);
-  if(o.slot!==lastPromoSlot){cartPromoImage.src=SHOP_PROMO.photos[o.index];lastPromoSlot=o.slot;}
-  document.getElementById('promo-hours').textContent=txNum.format(o.hours);
+  if(clockFlash.hidden)return;
+  var card=SHOP_PROMO.photos[o.index];
+  if(o.slot!==lastPromoSlot){
+    cartPromoImage.src=card.src;
+    cartPromoImage.alt='ساعة حائط مطبوعة · '+card.code;
+    document.getElementById('promo-code').textContent='كود التصميم: '+card.code;
+    promoWA.href=wa(['عايز أطلب من فلاش سيل الساعات المطبوعة — TEXTILE PRINT','كود التصميم: '+card.code,'الكمية: '+SHOP_PROMO.limit+' (قطعة واحدة لكل عميل)','الخصم: '+SHOP_PROMO.discount+'%','برجاء تأكيد السعر بعد الخصم وتكلفة الشحن.'].join('\n'));
+    promoWA.hidden=false;lastPromoSlot=o.slot;
+  }
+  var hours=document.getElementById('promo-hours'),value=txNum.format(o.hours);
+  if(hours.textContent!==value)hours.textContent=value;
 }
-updateOffer();
-setInterval(updateOffer,15000);
+setInterval(updateOffer,1000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)updateOffer();});
 
 function fx(d){
@@ -458,12 +493,14 @@ function home(){
   CATS.forEach(function(c){
     if(t&&c[1].indexOf(t)<0)return;n++;
     var cnt=(DATA[c[0]]||[]).length,d=document.createElement('div');d.className='c';d.style.transitionDelay=(n*70)+'ms';
-    d.innerHTML='<div class="glow"></div><div class="ph sq '+c[4]+'"><i>'+c[3]+'</i><img loading="lazy" src="images/site/cats/'+c[0]+'.jpg" alt="'+c[1]+'" onerror="this.remove()"></div><h3>'+c[1]+'</h3><p>'+(cnt?cnt+' تصميم':'قريبًا')+' • '+c[2]+(SALE_PACKS[c[0]]?' · من '+money(Math.min.apply(null,SALE_PACKS[c[0]].map(function(p){return p.price;}))*100):'')+'</p>';
+    d.innerHTML='<div class="glow"></div><div class="ph sq '+c[4]+'"><i>'+c[3]+'</i><img loading="lazy" src="images/site/cats/'+c[0]+'.jpg" alt="'+c[1]+'" onerror="this.remove()"></div><h3>'+c[1]+'</h3><p>'+(cnt?cnt+' تصميم':'قريبًا')+' • '+c[2]+(SALE_PACKS[c[0]]?' · من '+money(Math.min.apply(null,SALE_PACKS[c[0]].map(function(p){return p.price;}))*100):c[0]==='clocks'?' · فلاش سيل ٣٠٪':'')+'</p>';
     d.onclick=function(){go(c[0])};fx(d);grid.appendChild(d);io.observe(d)});
   document.getElementById('empty').style.display=n?'none':'block'}
 function section(k){
   var c=cat(k);if(!c){go('');return}
   setupQuote(k);
+  clockFlash.hidden=k!==SHOP_PROMO.category;
+  if(!clockFlash.hidden)updateOffer();
   var items=DATA[k]||[],pages=Math.max(1,Math.ceil(items.length/PER));if(page>pages)page=pages;
   document.getElementById('st').textContent=c[1];
   document.getElementById('ss').textContent=items.length?items.length+' تصميم':'';
@@ -501,7 +538,7 @@ function route(){
   document.getElementById('home').style.display=cur?'none':'block';
   document.getElementById('sec').style.display=cur?'block':'none';
   [].forEach.call(tabs.children,function(b){b.classList.toggle('on',b.dataset.k===cur)});
-  if(cur){page=1;section(cur)}else home()}
+  if(cur){page=1;section(cur)}else{clockFlash.hidden=true;home()}}
 function go(k){if(location.hash.replace('#','')===k){route()}else{location.hash=k||'';if(!k&&!location.hash)route()}
   if(!k)history.replaceState(null,'',location.pathname+location.search)}
 window.addEventListener('hashchange',route);
@@ -526,6 +563,7 @@ fetch('images/index.json?v='+Date.now()).then(function(r){return r.json()}).then
   var hit=false;for(var k in DATA)DATA[k].forEach(function(it){((j[k]||[]).filter(function(x){return x.file===it.file})).forEach(function(x){if(x.title||x.desc){it.title=x.title;it.desc=x.desc;hit=true}})});
   if(hit)route()}).catch(function(){});
 route();
+if(cur==='clocks')requestAnimationFrame(function(){document.getElementById('cats').scrollIntoView();});
 </script>
 </body>
 </html>
