@@ -154,6 +154,13 @@ footer a{color:#5fe3d8}
 @media(max-width:650px){.clock-flash{grid-template-columns:1fr}}
 .clock-flash[hidden]{display:none}
 #flash-home-slot .clock-flash{margin-top:clamp(1.4rem,3vw,2.2rem)}
+.rug-custom{margin-top:1rem;padding:.75rem;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.rug-custom summary{font-weight:800;cursor:pointer}
+.rug-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.55rem;margin:.55rem 0}
+.rug-inputs label{display:grid;gap:.16rem;font-size:.86rem}
+.rug-inputs label[hidden]{display:none}
+.rug-inputs input,.rug-inputs select{width:100%;min-height:44px;padding:.3rem .45rem;border-radius:8px;border:1px solid var(--line);color:var(--ink);background:var(--card);font:inherit}
+.rug-custom output{display:block;font-weight:800;margin:.35rem 0}
 </style>
 </head>
 <body>
@@ -223,6 +230,16 @@ footer a{color:#5fe3d8}
         <div><dt>الإجمالي بعد الخصم بدون الشحن</dt><dd id="pillow-total"></dd></div>
       </dl>
       <div class="shop-actions"><button class="shop-btn shop-primary" type="button" id="cart-add">ضيف للسلة</button><a class="shop-btn" id="pillow-send" target="_blank" rel="noopener" hidden>اطلب الصنف ده على واتساب</a><a class="shop-btn" id="duvet-custom" target="_blank" rel="noopener" hidden>اطلب مقاس خاص</a></div><p id="cart-add-status" class="cart-status" role="status"></p>
+      <details class="rug-custom" id="rug-custom" hidden>
+        <summary>احسب مقاس حسب الطلب</summary>
+        <div class="rug-inputs">
+          <label>الشكل<select id="rug-shape"><option value="rect">مستطيل</option><option value="circle">دائري</option></select></label>
+          <label><span id="rug-length-label">الطول (سم)</span><input id="rug-length" type="number" min="0.01" step="any" inputmode="decimal"></label>
+          <label id="rug-width-wrap">العرض (سم)<input id="rug-width" type="number" min="0.01" step="any" inputmode="decimal"></label>
+        </div>
+        <output id="rug-estimate" for="rug-shape rug-length rug-width" aria-live="polite"></output>
+        <a id="rug-send" class="shop-btn" target="_blank" rel="noopener" hidden>اطلب تأكيد المقاس والسعر على واتساب</a>
+      </details>
     </section>
     <div id="flash-clock-slot"></div>
     <p class="sub" id="clock-custom-order" hidden><a class="wa" id="clock-custom-wa" target="_blank" rel="noopener">اطلب الساعة بتصميمك على واتساب</a></p>
@@ -293,6 +310,36 @@ function salesDiscount(subtotalInPiastres){
 }
 var txNum=new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2});
 function money(pi){return txNum.format(pi/100)+' ج.م';}
+var RUG_RATE=1500;
+function rugPrice(shape,a,b){
+  if(!Number.isFinite(a)||a<.01|| (shape!=='circle'&&(!Number.isFinite(b)||b<.01)))return null;
+  var cents=Math.round(a*(shape==='circle'?a:b)*RUG_RATE/100);
+  return Number.isSafeInteger(cents)?cents:null;
+}
+function rugMeasure(shape,a,b){
+  return shape==='circle'?'دائري، قطر '+txNum.format(a)+' سم':txNum.format(a)+' × '+txNum.format(b)+' سم';
+}
+SALE_PACKS.rugs=[[60,90],[120,50],[120,75],[150,50],[180,100],[180,200],[50],[60],[90],[120]].map(function(d){
+  var shape=d.length===1?'circle':'rect';
+  return {count:1,price:rugPrice(shape,d[0],d[1])/100,label:'سجاد فرو '+rugMeasure(shape,d[0],d[1])};
+});
+var rugCustom=document.getElementById('rug-custom'),rugShape=document.getElementById('rug-shape');
+var rugLength=document.getElementById('rug-length'),rugWidth=document.getElementById('rug-width'),rugSend=document.getElementById('rug-send');
+function renderRugEstimate(){
+  var shape=rugShape.value,circle=shape==='circle',a=rugLength.valueAsNumber,b=rugWidth.valueAsNumber;
+  document.getElementById('rug-length-label').textContent=circle?'القطر (سم)':'الطول (سم)';
+  document.getElementById('rug-width-wrap').hidden=circle;
+  var price=rugPrice(shape,a,b);
+  document.getElementById('rug-estimate').textContent=price===null?'ادخل '+(circle?'القطر':'الطول والعرض')+' بالسنتيمتر.':'السعر التقديري للقطعة: '+money(price)+' قبل الخصم والشحن.';
+  rugSend.hidden=price===null;
+  if(price===null){rugSend.removeAttribute('href');return;}
+  var lines=['طلب سجاد فرو بمقاس خاص من TEXTILE PRINT','المقاس: '+rugMeasure(shape,a,b),'السعر التقديري للقطعة قبل الخصم والشحن: '+money(price)];
+  if(selectedPillow)lines.push('كود التصميم: '+selectedPillow.code);
+  lines.push('برجاء تأكيد إمكانية تنفيذ المقاس والسعر والشحن.');
+  rugSend.href=wa(lines.join('\n'));
+}
+rugShape.addEventListener('change',renderRugEstimate);
+[rugLength,rugWidth].forEach(function(input){input.addEventListener('input',renderRugEstimate);});
 var packIndex=0,selectedPillow=null,quoteCategory='pillows';
 var pillowBox=document.getElementById('pillow-order'),pillowQty=document.getElementById('pillow-quantity');
 var pillowPacks=document.getElementById('pillow-packages'),pillowSend=document.getElementById('pillow-send'),duvetCustom=document.getElementById('duvet-custom');
@@ -301,13 +348,14 @@ function setupQuote(k){
   if(!SALE_PACKS[k]||!cat(k)){pillowBox.hidden=true;return;}
   var isPillow=k==='pillows';
   pillowBox.hidden=false;
+  rugCustom.hidden=k!=='rugs';
   if(quoteCategory===k&&pillowPacks.children.length)return;
   quoteCategory=k;
   packIndex=0;
   selectedPillow=null;
   pillowQty.value='1';
-  document.getElementById('pillow-title').textContent=isPillow?'أسعار أغطية الوسائد':'أسعار ومقاسات: '+cat(k)[1];
-  document.getElementById('quote-unit-note').textContent=isPillow?'الأسعار للغطاء فقط، قبل الخصم والشحن.':k==='duvet'?'أي تصميم ممكن يتنفّذ بأي مقاس حسب الطلب. الأسعار المعروضة للمقاسات القياسية قبل الخصم والشحن؛ المقاسات الخاصة تُسعَّر على واتساب.':'الأسعار للمقاسات المعروضة، قبل الخصم والشحن.';
+  document.getElementById('pillow-title').textContent=isPillow?'أسعار أغطية الوسائد':k==='rugs'?'حاسبة سعر سجاد الفرو':'أسعار ومقاسات: '+cat(k)[1];
+  document.getElementById('quote-unit-note').textContent=isPillow?'الأسعار للغطاء فقط، قبل الخصم والشحن.':k==='duvet'?'أي تصميم ممكن يتنفّذ بأي مقاس حسب الطلب. الأسعار المعروضة للمقاسات القياسية قبل الخصم والشحن؛ المقاسات الخاصة تُسعَّر على واتساب.':k==='rugs'?'سعر المتر المربع ١٬٥٠٠ جنيه. المستطيل: الطول × العرض. الدائري: مساحة مربع القص (القطر × القطر). أسعار المقاسات قبل الخصم والشحن.':'الأسعار للمقاسات المعروضة، قبل الخصم والشحن.';
   document.getElementById('quote-quantity-label').textContent=isPillow?'عدد الباقات':'الكمية (عدد الوحدات)';
   pillowPacks.textContent='';
   SALE_PACKS[k].forEach(function(p,i){
@@ -323,6 +371,7 @@ function renderPillowQuote(){
   var pack=SALE_PACKS[quoteCategory][packIndex],n=pillowQty.valueAsNumber,isPillow=quoteCategory==='pillows';
   var valid=Number.isInteger(n)&&n>=1&&n<=1000;
   duvetCustom.hidden=quoteCategory!=='duvet';
+  if(quoteCategory==='rugs')renderRugEstimate();
   if(!duvetCustom.hidden){
     var custom=['عايز غطاء لحاف من TEXTILE PRINT بمقاس حسب الطلب.'];
     if(selectedPillow)custom.push('كود التصميم: '+selectedPillow.code);
