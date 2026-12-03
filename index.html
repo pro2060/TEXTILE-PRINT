@@ -143,6 +143,9 @@ footer a{color:#5fe3d8}
 .clock-flash{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);max-width:940px;border-inline-start-color:#ac4d38}
 .clock-flash h2{font-size:clamp(1.25rem,3.5vw,1.72rem);margin:0}
 .clock-flash .clock-tag{display:inline-block;background:#8f3526;color:#fff;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.08em;padding:.18rem .65rem;margin:0 0 .35rem}
+.clock-prices{display:flex;flex-wrap:wrap;gap:.3rem .9rem;align-items:baseline;margin:.25rem 0 .55rem}
+.clock-prices small{color:var(--muted)}
+.clock-prices strong{color:var(--ink);font-size:1.16rem;white-space:nowrap}
 .clock-flash .clock-code{font-size:.8rem;margin:.15rem 0 .55rem}
 .clock-flash .clock-foot{margin:.48rem 0 0;font-size:.79rem}
 .clock-flash .wa{background:#0b726a;color:white}
@@ -179,12 +182,14 @@ footer a{color:#5fe3d8}
       <figure class="offer-photo"><img id="promo-photo" width="640" height="480" alt="تصميم ساعة حائط مطبوعة" loading="lazy" decoding="async" fetchpriority="low"></figure>
       <div>
         <p class="clock-tag" lang="en" dir="ltr">FLASH SALE</p>
-        <h2 id="clock-flash-title">خصم ٣٠٪ على الساعات المطبوعة</h2>
+        <h2 id="clock-flash-title">خصم ٣٠٪ على الساعة المعروضة</h2>
+        <p id="promo-spec">ساعة حائط مطبوعة دائرية، قطر ٣٢ سم.</p>
+        <div class="clock-prices"><small>قبل الخصم: <s id="promo-original">٥٩٩ ج.م</s></small><strong>بعد الخصم: <span id="promo-sale">٤١٩٫٣٠ ج.م</span></strong></div>
         <p><strong>قطعة واحدة لكل عميل.</strong> التصميم المعروض بيتغيّر كل ٦ ساعات.</p>
         <div class="offer-timer">التصميم التالي بعد <strong id="promo-hours" dir="ltr">٦</strong> ساعة</div>
         <p id="promo-code" class="clock-code"></p>
         <a class="wa" id="promo-wa" target="_blank" rel="noopener" hidden>اطلب الساعة بالخصم على واتساب</a>
-        <p class="clock-foot">السعر بعد الخصم والشحن بيتأكدوا على واتساب قبل الدفع.</p>
+        <p class="clock-foot">السعر بدون الشحن، وتكلفة الشحن بتتأكد على واتساب قبل الدفع.</p>
       </div>
     </section>
     </div>
@@ -221,6 +226,7 @@ footer a{color:#5fe3d8}
       <div class="shop-actions"><button class="shop-btn shop-primary" type="button" id="cart-add">ضيف للسلة</button><a class="shop-btn" id="pillow-send" target="_blank" rel="noopener" hidden>اطلب الصنف ده على واتساب</a><a class="shop-btn" id="duvet-custom" target="_blank" rel="noopener" hidden>اطلب مقاس خاص</a></div><p id="cart-add-status" class="cart-status" role="status"></p>
     </section>
     <div id="flash-clock-slot"></div>
+    <p class="sub" id="clock-custom-order" hidden><a class="wa" id="clock-custom-wa" target="_blank" rel="noopener">اطلب الساعة بتصميمك على واتساب</a></p>
     <div class="grid" id="pg"></div>
     <div class="soon" id="soon" style="display:none"></div>
     <div class="pager" id="pager"></div>
@@ -354,12 +360,21 @@ setupQuote('pillows');pillowBox.hidden=true;
 
 /* خزن السلة محليًا، وأعد احتساب السعر من قائمة الموقع عند كل فتح. */
 var SHOP_CART_KEY='textile-print-cart-v1',SHOP_HOUR=3600000,SHOP_WINDOW=6*SHOP_HOUR;
+var CLOCK_PRICE=59900,CLOCK_DIAMETER=32;
 var SHOP_PROMO={"category":"clocks","discount":30,"limit":1,"photos":[{"code":"clocks-001","src":"images/offers/clocks/clock-001.webp"},{"code":"clocks-002","src":"images/offers/clocks/clock-002.webp"},{"code":"clocks-003","src":"images/offers/clocks/clock-003.webp"},{"code":"clocks-004","src":"images/offers/clocks/clock-004.webp"},{"code":"clocks-005","src":"images/offers/clocks/clock-005.webp"},{"code":"clocks-006","src":"images/offers/clocks/clock-006.webp"},{"code":"clocks-007","src":"images/offers/clocks/clock-007.webp"},{"code":"clocks-008","src":"images/offers/clocks/clock-008.webp"},{"code":"clocks-009","src":"images/offers/clocks/clock-009.webp"},{"code":"clocks-010","src":"images/offers/clocks/clock-010.webp"},{"code":"clocks-011","src":"images/offers/clocks/clock-011.webp"},{"code":"clocks-012","src":"images/offers/clocks/clock-012.webp"},{"code":"clocks-013","src":"images/offers/clocks/clock-013.webp"}]};
 var cartDialog=document.getElementById('shop-cart'),cartRows=document.getElementById('cart-rows');
 var cartWA=document.getElementById('cart-wa'),cartCity=document.getElementById('cart-city'),cartMemo=document.getElementById('cart-memo');
 var cartNotice=document.getElementById('cart-status'),cartManual=document.getElementById('manual-order-text');
 var cartAddStatus=document.getElementById('cart-add-status'),cartPromoImage=document.getElementById('promo-photo');
 var clockFlash=document.getElementById('clock-flash'),promoWA=document.getElementById('promo-wa');
+var clockFormat=new Intl.NumberFormat('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2});
+var clockSpec='ساعة حائط دائرية مطبوعة، قطر '+txNum.format(CLOCK_DIAMETER)+' سم';
+var clockSalePrice=CLOCK_PRICE-Math.round(CLOCK_PRICE*SHOP_PROMO.discount/100);
+var clockSaleLabel=clockFormat.format(clockSalePrice/100)+' ج.م';
+document.getElementById('promo-spec').textContent=clockSpec+'.';
+document.getElementById('promo-original').textContent=money(CLOCK_PRICE);
+document.getElementById('promo-sale').textContent=clockSaleLabel;
+document.getElementById('clock-custom-wa').href=wa(['عايز أطلب ساعة بتصميمي — TEXTILE PRINT',clockSpec,'السعر الأساسي للقطعة: '+money(CLOCK_PRICE)+' بدون الشحن','هبعت التصميم هنا.'].join('\n'));
 var cartLines=[],cartText='',lastPromoSlot=null;
 function briefField(v,max){return typeof v==='string'?v.replace(/\s+/g,' ').trim().slice(0,max):'';}
 function pricedGroup(k){return Object.prototype.hasOwnProperty.call(SALE_PACKS,k)&&cat(k)?SALE_PACKS[k]:null;}
@@ -480,7 +495,7 @@ function updateOffer(){
     cartPromoImage.src=card.src;
     cartPromoImage.alt='ساعة حائط مطبوعة · '+card.code;
     document.getElementById('promo-code').textContent='كود التصميم: '+card.code;
-    promoWA.href=wa(['عايز أطلب من فلاش سيل الساعات المطبوعة — TEXTILE PRINT','كود التصميم: '+card.code,'الكمية: '+SHOP_PROMO.limit+' (قطعة واحدة لكل عميل)','الخصم: '+SHOP_PROMO.discount+'%','برجاء تأكيد السعر بعد الخصم وتكلفة الشحن.'].join('\n'));
+    promoWA.href=wa(['عايز أطلب من فلاش سيل الساعات المطبوعة — TEXTILE PRINT','كود التصميم: '+card.code,'الكمية: '+SHOP_PROMO.limit+' (قطعة واحدة لكل عميل)','الخصم: '+SHOP_PROMO.discount+'%',clockSpec,'السعر بعد الخصم: '+clockSaleLabel+' بدون الشحن','برجاء تأكيد تكلفة الشحن.'].join('\n'));
     promoWA.hidden=false;lastPromoSlot=o.slot;
   }
   var hours=document.getElementById('promo-hours'),value=txNum.format(o.hours);
@@ -501,7 +516,7 @@ function home(){
   CATS.forEach(function(c){
     if(t&&c[1].indexOf(t)<0)return;n++;
     var cnt=(DATA[c[0]]||[]).length,d=document.createElement('div');d.className='c';d.style.transitionDelay=(n*70)+'ms';
-    d.innerHTML='<div class="glow"></div><div class="ph sq '+c[4]+'"><i>'+c[3]+'</i><img loading="lazy" src="images/site/cats/'+c[0]+'.jpg" alt="'+c[1]+'" onerror="this.remove()"></div><h3>'+c[1]+'</h3><p>'+(cnt?cnt+' تصميم':'قريبًا')+' • '+c[2]+(SALE_PACKS[c[0]]?' · من '+money(Math.min.apply(null,SALE_PACKS[c[0]].map(function(p){return p.price;}))*100):c[0]==='clocks'?' · فلاش سيل ٣٠٪':'')+'</p>';
+    d.innerHTML='<div class="glow"></div><div class="ph sq '+c[4]+'"><i>'+c[3]+'</i><img loading="lazy" src="images/site/cats/'+c[0]+'.jpg" alt="'+c[1]+'" onerror="this.remove()"></div><h3>'+c[1]+'</h3><p>'+(cnt?cnt+' تصميم':'قريبًا')+' • '+c[2]+(SALE_PACKS[c[0]]?' · من '+money(Math.min.apply(null,SALE_PACKS[c[0]].map(function(p){return p.price;}))*100):c[0]===SHOP_PROMO.category?' · '+money(CLOCK_PRICE)+' قبل الخصم':'')+'</p>';
     d.onclick=function(){go(c[0])};fx(d);grid.appendChild(d);io.observe(d)});
   document.getElementById('empty').style.display=n?'none':'block'}
 function section(k){
@@ -509,7 +524,7 @@ function section(k){
   setupQuote(k);
   var items=DATA[k]||[],pages=Math.max(1,Math.ceil(items.length/PER));if(page>pages)page=pages;
   document.getElementById('st').textContent=c[1];
-  document.getElementById('ss').textContent=items.length?items.length+' تصميم':'';
+  document.getElementById('ss').textContent=k===SHOP_PROMO.category?clockSpec+'، وتتوفر بأي تصميم حسب الطلب. سعر القطعة '+money(CLOCK_PRICE)+' قبل الخصم والشحن.':items.length?items.length+' تصميم':'';
   var pg=document.getElementById('pg');pg.innerHTML='';
   var soon=document.getElementById('soon');
   if(!items.length){soon.style.display='block';soon.innerHTML='التصميمات هتتضاف هنا قريبًا.<br><br><a class="wa" target="_blank" rel="noopener" href="'+wa('عايز اطلب من قسم: '+c[1]+' - TEXTILE PRINT')+'">اطلب على واتساب</a>'}
@@ -523,6 +538,10 @@ function section(k){
     d.querySelector('img').alt=name;
     d.querySelector('a').href=wa('عايز اطلب: '+name+'\nالقسم: '+c[1]+'\nكود التصميم: '+code+'\nالمقاس المطلوب: ');
     var order=d.querySelector('a');
+    if(k===SHOP_PROMO.category){
+      d.querySelector('p').textContent=clockSpec+' · '+money(CLOCK_PRICE)+' قبل الخصم';
+      order.href=wa(['عايز اطلب: '+name,'كود التصميم: '+code,clockSpec,'السعر الأساسي للقطعة: '+money(CLOCK_PRICE)+' بدون الشحن'].join('\n'));
+    }
     if(SALE_PACKS[k]){
       order.classList.add('pillow-pick');order.textContent='اختار التصميم';
       order.href='#'+k;order.removeAttribute('target');
@@ -548,6 +567,7 @@ function route(){
   if(clockFlash.parentNode!==flashSlot)flashSlot.appendChild(clockFlash);
   clockFlash.hidden=!!cur&&cur!==SHOP_PROMO.category;
   document.getElementById('flash-jump').hidden=!!cur;
+  document.getElementById('clock-custom-order').hidden=cur!==SHOP_PROMO.category;
   if(!clockFlash.hidden)updateOffer();
   if(cur){page=1;section(cur)}else{home()}}
 function go(k){if(location.hash.replace('#','')===k){route()}else{location.hash=k||'';if(!k&&!location.hash)route()}
