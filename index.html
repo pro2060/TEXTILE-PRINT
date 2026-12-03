@@ -152,10 +152,7 @@ footer a{color:#5fe3d8}
 .clock-flash .clock-foot{margin:.48rem 0 0;font-size:.79rem}
 .clock-flash .wa{background:#0b726a;color:white}
 @media(max-width:650px){.clock-flash{grid-template-columns:1fr}}
-.flash-jump{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.18rem .65rem;padding:.5rem 1rem;color:#fff;background:#823225;text-align:center;text-decoration:none;font-size:.88rem;font-weight:800}
-.flash-jump span:last-child{text-decoration:underline;text-underline-offset:.18em}
-.flash-jump:focus-visible{outline:3px solid #fff;outline-offset:-4px}
-.flash-jump[hidden],.clock-flash[hidden]{display:none}
+.clock-flash[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -165,7 +162,6 @@ footer a{color:#5fe3d8}
   <img id="lg" src="images/site/logo.png" alt="TEXTILE PRINT" onclick="go('')" onload="this.style.display='block';document.getElementById('lt').style.display='none'" onerror="this.remove()">
   <div class="shop-head-actions"><button class="shop-btn" id="cart-open" type="button">السلة <span class="shop-badge" id="cart-head-count">٠</span></button><a class="wa" href="https://wa.me/201276593304" target="_blank" rel="noopener">واتساب</a></div>
 </header>
-<a class="flash-jump" id="flash-jump" href="#clock-flash"><span lang="en" dir="ltr">⚡ FLASH SALE</span><span>خصم ٣٠٪ على الساعات فقط</span><span>شوف العرض</span></a>
 <section class="hero" role="img" aria-label="TEXTILE PRINT">
   <div>
     <h1><span class="w">Where</span> <span class="w">Fabric</span> <span class="w">Tells</span> <span class="w">Your</span> <span class="w">Story</span></h1>
@@ -179,6 +175,14 @@ footer a{color:#5fe3d8}
 </div>
 <main id="cats">
   <div id="home">
+    <section class="offer-card" aria-labelledby="offer-title">
+      <div><h2 id="offer-title">خصم على إجمالي المنتجات</h2><p>الخصم بيتحسب قبل الشحن، وتكلفة الشحن بتتحسب منفصلة.</p><a class="wa" id="view-pillow-prices" href="#pillows">شوف أسعار أغطية الوسائد</a></div>
+      <div class="offer-tiers"><div><strong>خصم ١٠٪</strong><span>للأقل من ١٠٬٠٠٠ جنيه</span></div><div><strong>خصم ٢٠٪</strong><span>من ١٠٬٠٠٠ جنيه فأكثر</span></div></div>
+    </section>
+    <h2>أقسامنا</h2>
+    <p class="sub">اختار القسم واطلب بالمقاس اللي يناسبك</p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">مفيش قسم بالاسم ده</div>
     <div id="flash-home-slot">
     <section class="offer-card clock-flash" id="clock-flash" aria-labelledby="clock-flash-title" tabindex="-1">
       <figure class="offer-photo"><img id="promo-photo" width="640" height="480" alt="تصميم ساعة حائط مطبوعة" loading="lazy" decoding="async" fetchpriority="low"></figure>
@@ -195,14 +199,6 @@ footer a{color:#5fe3d8}
       </div>
     </section>
     </div>
-    <section class="offer-card" aria-labelledby="offer-title">
-      <div><h2 id="offer-title">خصم على إجمالي المنتجات</h2><p>الخصم بيتحسب قبل الشحن، وتكلفة الشحن بتتحسب منفصلة.</p><a class="wa" id="view-pillow-prices" href="#pillows">شوف أسعار أغطية الوسائد</a></div>
-      <div class="offer-tiers"><div><strong>خصم ١٠٪</strong><span>للأقل من ١٠٬٠٠٠ جنيه</span></div><div><strong>خصم ٢٠٪</strong><span>من ١٠٬٠٠٠ جنيه فأكثر</span></div></div>
-    </section>
-    <h2>أقسامنا</h2>
-    <p class="sub">اختار القسم واطلب بالمقاس اللي يناسبك</p>
-    <div class="grid" id="grid"></div>
-    <div class="empty" id="empty">مفيش قسم بالاسم ده</div>
     <div class="info">
       <div><b>مقاسات مخصوصة</b>نطبع على المقاس اللي تحتاجه</div>
       <div><b>طباعة عالية الجودة</b>ألوان ثابتة وخامات مريحة</div>
@@ -568,18 +564,12 @@ function route(){
   var flashSlot=document.getElementById(cur===SHOP_PROMO.category?'flash-clock-slot':'flash-home-slot');
   if(clockFlash.parentNode!==flashSlot)flashSlot.appendChild(clockFlash);
   clockFlash.hidden=!!cur&&cur!==SHOP_PROMO.category;
-  document.getElementById('flash-jump').hidden=!!cur;
   document.getElementById('clock-custom-order').hidden=cur!==SHOP_PROMO.category;
   if(!clockFlash.hidden)updateOffer();
   if(cur){page=1;section(cur)}else{home()}}
 function go(k){if(location.hash.replace('#','')===k){route()}else{location.hash=k||'';if(!k&&!location.hash)route()}
   if(!k)history.replaceState(null,'',location.pathname+location.search)}
 window.addEventListener('hashchange',route);
-document.getElementById('flash-jump').addEventListener('click',function(e){
-  e.preventDefault();
-  clockFlash.focus({preventScroll:true});
-  clockFlash.scrollIntoView({block:'start'});
-});
 [['','الكل']].concat(CATS.map(function(c){return [c[0],c[1]]})).forEach(function(n){
   var b=document.createElement('button');b.className='tab';b.dataset.k=n[0];b.textContent=n[1];
   b.onclick=function(){go(n[0]);if(n[0]==='')document.getElementById('cats').scrollIntoView()};tabs.appendChild(b)});
