@@ -101,6 +101,44 @@ footer a{color:#5fe3d8}
 .pillow-selected,.pillow-error{font-size:.92rem;margin:.45rem 0}
 .pillow-error{color:var(--ink);font-weight:700}
 @media(max-width:650px){.offer-card{grid-template-columns:1fr}.pillow-packages button{font-size:.86rem;padding-inline:.32rem}.pillow-packages strong{font-size:1rem}.pillow-packages span{font-size:.8rem}}
+
+/* سلة الطلب ودليل الشراء والعرض المتجدد */
+.shop-head-actions,.shop-help,.shop-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+.shop-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;min-height:44px;padding:.35rem .85rem;cursor:pointer}
+.shop-btn:hover,.shop-btn[aria-pressed=true]{border-color:var(--tq)}
+.shop-btn:focus-visible,.shop-dialog a:focus-visible,.shop-dialog input:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.shop-primary{background:#0b726a;border-color:#0b726a;color:#fff;cursor:pointer}
+.shop-badge{background:var(--bg);color:var(--ink);padding:0 .4rem;border-radius:1rem;font-variant-numeric:tabular-nums}
+.cart-float{position:fixed;z-index:24;inset-inline-end:clamp(.65rem,2vw,1.6rem);bottom:calc(.75rem + env(safe-area-inset-bottom));box-shadow:0 7px 25px #0003}
+.cart-float .shop-badge{background:#07544d;color:#fff}
+.shop-help{justify-content:center;margin:1.1rem auto 0}
+.offer-card.offer-rotate{grid-template-columns:.72fr 1fr 1fr;max-width:1180px}
+.offer-photo{margin:0;position:relative;min-width:0}
+.offer-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;display:block;border-radius:14px;background:#fff}
+.offer-timer{display:inline-flex;gap:.3rem;font-size:.83rem;padding:.22rem .63rem;border-radius:999px;background:var(--bg);border:1px solid var(--line);margin:.2rem 0 .6rem;align-items:center}
+.offer-timer strong{font-variant-numeric:tabular-nums}
+.shop-dialog{width:min(94vw,680px);padding:clamp(.75rem,3vw,1.4rem);border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);max-height:87dvh;overflow:auto;font:inherit}
+.shop-dialog::backdrop{background:#111e26bb}
+.shop-dialog .wa{background:#0b726a;color:white}
+.shop-dialog-title{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.7rem}
+.shop-dialog-title h2{font-size:1.45rem;text-align:start;margin:0}
+.shop-dialog-title form{margin:0}
+.cart-note{margin:.45rem 0;color:var(--muted);font-size:.87rem}
+.cart-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem;border:1px solid var(--line);background:var(--bg);border-radius:12px;margin:.55rem 0;padding:.65rem}
+.cart-row h3{font-size:.94rem;margin:0}
+.cart-row p{font-size:.81rem;margin:.14rem 0;color:var(--muted);overflow-wrap:anywhere}
+.cart-row .shop-btn{display:flex;align-self:center}
+.cart-qty{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;font-size:.84rem}
+.cart-qty input{width:4.5rem;padding:.26rem .45rem;min-height:42px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;font:inherit}
+.cart-details{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.8rem 0}
+.cart-details label{display:grid;gap:.2rem;font-size:.87rem;font-weight:700}
+.cart-details input,#manual-order-text{resize:vertical;width:100%;font:inherit;padding:.45rem .55rem;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--bg)}
+.cart-status{min-height:1.1em;font-size:.85rem;color:var(--muted);margin:.4rem 0}
+.pillow-order .shop-actions{margin-top:.7rem}
+.policy-tabs{display:flex;flex-wrap:wrap;gap:.35rem;border-bottom:1px solid var(--line);padding-bottom:.55rem}
+.policy-copy{font-size:.94rem}.policy-copy li+li{margin-top:.35rem}
+@media(max-width:920px){.offer-card.offer-rotate{grid-template-columns:1fr 1fr}.offer-rotate .offer-tiers{grid-column:1/-1}}
+@media(max-width:560px){header{gap:.35rem}.shop-head-actions{gap:.3rem}.shop-head-actions .wa,.shop-head-actions .shop-btn{padding:.35rem .53rem;font-size:.79rem}.offer-card.offer-rotate{grid-template-columns:1fr}.offer-photo img{aspect-ratio:16/10}.cart-details{grid-template-columns:1fr}.cart-row{gap:.35rem}}
 </style>
 </head>
 <body>
@@ -108,7 +146,7 @@ footer a{color:#5fe3d8}
 <header>
   <div class="logo" id="lt" onclick="go('')">TEXTILE <b>PRINT</b></div>
   <img id="lg" src="images/site/logo.png" alt="TEXTILE PRINT" onclick="go('')" onload="this.style.display='block';document.getElementById('lt').style.display='none'" onerror="this.remove()">
-  <a class="wa" href="https://wa.me/201276593304" target="_blank" rel="noopener">واتساب</a>
+  <div class="shop-head-actions"><button class="shop-btn" id="cart-open" type="button">السلة <span class="shop-badge" id="cart-head-count">٠</span></button><a class="wa" href="https://wa.me/201276593304" target="_blank" rel="noopener">واتساب</a></div>
 </header>
 <section class="hero" role="img" aria-label="TEXTILE PRINT">
   <div>
@@ -123,8 +161,9 @@ footer a{color:#5fe3d8}
 </div>
 <main id="cats">
   <div id="home">
-    <section class="offer-card" aria-labelledby="offer-title">
-      <div><h2 id="offer-title">خصم على إجمالي المنتجات</h2><p>الخصم بيتحسب قبل الشحن، وتكلفة الشحن بتتحسب منفصلة.</p><a class="wa" id="view-pillow-prices" href="#pillows">شوف أسعار أغطية الوسائد</a></div>
+    <section class="offer-card offer-rotate" aria-labelledby="offer-title">
+      <figure class="offer-photo"><img id="promo-photo" width="700" height="525" alt="تصميم مختار من أغطية وسائد TEXTILE PRINT" loading="lazy" decoding="async" fetchpriority="low"></figure>
+      <div><h2 id="offer-title">عرض متجدد · خصم على المنتجات</h2><div class="offer-timer">الصورة التالية بعد <strong id="promo-hours" dir="ltr">٦</strong> ساعة</div><p>صورة مختلفة كل ٦ ساعات. الخصم على إجمالي المنتجات قبل الشحن.</p><a class="wa" id="view-pillow-prices" href="#pillows">شوف المنتج في العرض</a></div>
       <div class="offer-tiers"><div><strong>خصم ١٠٪</strong><span>للأقل من ١٠٬٠٠٠ جنيه</span></div><div><strong>خصم ٢٠٪</strong><span>من ١٠٬٠٠٠ جنيه فأكثر</span></div></div>
     </section>
     <h2>أقسامنا</h2>
@@ -153,14 +192,38 @@ footer a{color:#5fe3d8}
         <div><dt id="pillow-rate"></dt><dd id="pillow-discount"></dd></div>
         <div><dt>الإجمالي بعد الخصم بدون الشحن</dt><dd id="pillow-total"></dd></div>
       </dl>
-      <a class="wa" id="pillow-send" target="_blank" rel="noopener" hidden>اطلب على واتساب</a>
+      <div class="shop-actions"><button class="shop-btn shop-primary" type="button" id="cart-add">ضيف للسلة</button><a class="shop-btn" id="pillow-send" target="_blank" rel="noopener" hidden>اطلب الصنف ده على واتساب</a></div><p id="cart-add-status" class="cart-status" role="status"></p>
     </section>
     <div class="grid" id="pg"></div>
     <div class="soon" id="soon" style="display:none"></div>
     <div class="pager" id="pager"></div>
   </div>
 </main>
-<footer>TEXTILE PRINT • <a href="https://wa.me/201276593304">01276593304</a> • proart4decor@gmail.com</footer>
+<footer>TEXTILE PRINT • <a href="https://wa.me/201276593304">01276593304</a> • proart4decor@gmail.com<nav class="shop-help" aria-label="دليل الشراء"><button type="button" class="shop-btn" data-policy-open="order">طريقة الطلب</button><button type="button" class="shop-btn" data-policy-open="shipping">سياسة الشحن</button><button type="button" class="shop-btn" data-policy-open="returns">الاستبدال والاسترجاع</button></nav></footer>
+<button class="shop-btn shop-primary cart-float" id="cart-float" type="button">السلة <span class="shop-badge" id="cart-float-count">٠</span></button>
+<dialog id="shop-cart" class="shop-dialog" aria-labelledby="cart-title">
+  <div class="shop-dialog-title"><h2 id="cart-title">سلة الطلب</h2><form method="dialog"><button type="submit" class="shop-btn">إغلاق</button></form></div>
+  <p id="cart-empty" class="cart-note">السلة فاضية. اختار المقاس أو الباقة واضغط «ضيف للسلة».</p>
+  <div id="cart-filled" hidden>
+    <div id="cart-rows"></div>
+    <dl class="pillow-summary">
+      <div><dt>المنتجات قبل الخصم</dt><dd id="cart-subtotal"></dd></div>
+      <div><dt id="cart-rate"></dt><dd id="cart-discount"></dd></div>
+      <div><dt>المنتجات بعد الخصم</dt><dd id="cart-total"></dd></div>
+    </dl>
+    <p class="cart-note">الشحن مش محسوب هنا. هنأكد تكلفته وميعاد التوصيل على واتساب قبل الدفع.</p>
+    <div class="cart-details"><label for="cart-city">المحافظة (اختياري)<input id="cart-city" maxlength="60" autocomplete="address-level1" placeholder="مثال: القاهرة"></label><label for="cart-memo">ملاحظات أو مقاس خاص (اختياري)<input id="cart-memo" maxlength="180" placeholder="مثال: الغطاء ٤٥ × ٤٥ سم"></label></div>
+    <div class="shop-actions"><a id="cart-wa" class="wa" rel="noopener" target="_blank">افتح الطلب على واتساب</a><button type="button" class="shop-btn" id="cart-copy">انسخ الطلب</button></div>
+    <p class="cart-status" id="cart-status" role="status"></p><textarea id="manual-order-text" aria-label="نص الطلب للنسخ" rows="5" readonly hidden></textarea>
+  </div>
+</dialog>
+<dialog id="shop-policy" class="shop-dialog" aria-labelledby="policy-title">
+  <div class="shop-dialog-title"><h2 id="policy-title">دليل الشراء</h2><form method="dialog"><button type="submit" class="shop-btn">إغلاق</button></form></div>
+  <nav class="policy-tabs" aria-label="أقسام دليل الشراء"><button type="button" class="shop-btn" data-policy-tab="order" aria-pressed="true">طريقة الطلب</button><button type="button" class="shop-btn" data-policy-tab="shipping" aria-pressed="false">الشحن</button><button type="button" class="shop-btn" data-policy-tab="returns" aria-pressed="false">الاستبدال والاسترجاع</button></nav>
+  <section class="policy-copy" data-policy-copy="order"><ol><li>اختار التصميم والمقاس والكمية وضيفهم للسلة. لو الصنف لسه من غير سعر، اطلب تسعيره على واتساب.</li><li>راجع السلة واضغط «افتح الطلب على واتساب»، وبعدها راجع الرسالة واضغط إرسال بنفسك.</li><li>هنأكد معاك المقاس والتصميم والسعر النهائي والشحن قبل الدفع وبدء التنفيذ.</li></ol></section>
+  <section class="policy-copy" data-policy-copy="shipping" hidden><ul><li>التوصيل متاح للمحافظات في مصر. تكلفة ومدة التوصيل بتتحدد حسب المحافظة وتفاصيل الطلب.</li><li>مصاريف الشحن منفصلة عن سعر المنتجات، والخصم لا ينطبق على الشحن.</li><li>هنأكد تكلفة الشحن والميعاد وطريقة الدفع على واتساب قبل الدفع.</li></ul></section>
+  <section class="policy-copy" data-policy-copy="returns" hidden><ul><li>لو المنتج وصل تالف، فيه عيب تصنيع، أو مختلف عن المواصفات المتفق عليها، كلمنا على واتساب بصورة المنتج وتفاصيل الطلب علشان نراجع طلب الاستبدال أو الاسترجاع.</li><li>راجع المقاس والتصميم قبل بدء التنفيذ، خصوصًا للطلبات المخصصة. الاستبدال والاسترجاع بيتموا بما يحفظ حقوقك وفق القواعد السارية.</li></ul></section>
+</dialog>
 <div class="lb" id="lb"><img id="li" alt=""></div>
 <script>
 /* قايمة الصور بتتولّد وقت بناء GitHub Pages (Jekyll) من الفولدرات نفسها - مش محتاجة Actions */
@@ -250,9 +313,138 @@ function renderPillowQuote(){
 pillowQty.addEventListener('input',renderPillowQuote);
 document.getElementById('view-pillow-prices').addEventListener('click',function(e){
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();go('pillows');requestAnimationFrame(function(){document.getElementById('cats').scrollIntoView();});
+  e.preventDefault();go(SHOP_PROMO.category);requestAnimationFrame(function(){document.getElementById('cats').scrollIntoView();});
 });
 setupQuote('pillows');pillowBox.hidden=true;
+
+
+/* خزن السلة محليًا، وأعد احتساب السعر من قائمة الموقع عند كل فتح. */
+var SHOP_CART_KEY='textile-print-cart-v1',SHOP_HOUR=3600000,SHOP_WINDOW=6*SHOP_HOUR;
+var SHOP_PROMO={category:'pillows',photos:['images/offers/slide-1.webp','images/offers/slide-2.webp','images/offers/slide-3.webp','images/offers/slide-4.webp']};
+var cartDialog=document.getElementById('shop-cart'),cartRows=document.getElementById('cart-rows');
+var cartWA=document.getElementById('cart-wa'),cartCity=document.getElementById('cart-city'),cartMemo=document.getElementById('cart-memo');
+var cartNotice=document.getElementById('cart-status'),cartManual=document.getElementById('manual-order-text');
+var cartAddStatus=document.getElementById('cart-add-status'),cartPromoImage=document.getElementById('promo-photo');
+var cartLines=[],cartText='',lastPromoSlot=null;
+function briefField(v,max){return typeof v==='string'?v.replace(/\s+/g,' ').trim().slice(0,max):'';}
+function pricedGroup(k){return Object.prototype.hasOwnProperty.call(SALE_PACKS,k)&&cat(k)?SALE_PACKS[k]:null;}
+function cleanCartLine(o){
+  if(!o||typeof o!=='object')return null;
+  var k=String(o.k||''),pp=pricedGroup(k),i=Number(o.i),n=Number(o.n);
+  if(!pp||!Number.isInteger(i)||!pp[i]||!Number.isInteger(n)||n<1||n>1000)return null;
+  return {k:k,i:i,n:n,code:briefField(o.code,52),name:briefField(o.name,70)};
+}
+function sameCart(a,b){return a.k===b.k&&a.i===b.i&&a.code===b.code;}
+function loadShopCart(){
+  try{
+    var raw=JSON.parse(localStorage.getItem(SHOP_CART_KEY)||'[]');
+    return Array.isArray(raw)?raw.slice(0,50).map(cleanCartLine).filter(Boolean):[];
+  }catch(e){return [];}
+}
+function saveShopCart(){
+  try{localStorage.setItem(SHOP_CART_KEY,JSON.stringify(cartLines));}catch(e){}
+}
+function addShopLine(raw){
+  var row=cleanCartLine(raw);
+  if(!row)return 'اكتب كمية صحيحة الأول.';
+  var old=cartLines.find(function(l){return sameCart(l,row);});
+  if(old){
+    if(old.n+row.n>1000)return 'الحد الأقصى ١٠٠٠ وحدة لكل بند في السلة.';
+    old.n+=row.n;
+  }else{
+    if(cartLines.length>=50)return 'السلة فيها ٥٠ بند. جهّز طلب تاني لإضافة بنود أكتر.';
+    cartLines.push(row);
+  }
+  saveShopCart();renderShopCart();return '';
+}
+function shopCartTotals(lines){
+  var subtotal=0,units=0,groups=0;
+  lines.forEach(function(o){var p=pricedGroup(o.k)[o.i];subtotal+=Math.round(p.price*100)*o.n;units+=p.count*o.n;groups+=o.n;});
+  var d=salesDiscount(subtotal);
+  return {subtotal:subtotal,rate:d.rate,discount:d.discount,total:d.total,units:units,groups:groups};
+}
+function makeCartText(){
+  var t=shopCartTotals(cartLines);
+  var a=['طلب من TEXTILE PRINT'];
+  cartLines.forEach(function(o,i){
+    var p=pricedGroup(o.k)[o.i], code=o.code||o.name;
+    a.push((i+1)+') '+p.label+' × '+o.n+' = '+money(Math.round(p.price*100)*o.n)+(code?' | تصميم: '+code:''));
+  });
+  a.push('قبل الخصم: '+money(t.subtotal),'الخصم '+t.rate+'%: '+money(t.discount),'الإجمالي بدون الشحن: '+money(t.total));
+  var city=briefField(cartCity.value,60),note=briefField(cartMemo.value,180);
+  if(city)a.push('المحافظة: '+city);
+  if(note)a.push('ملاحظات: '+note);
+  a.push('برجاء تأكيد التفاصيل وتكلفة الشحن.');
+  return a.join('\n');
+}
+function updateCartLink(){
+  cartText=cartLines.length?makeCartText():'';
+  cartNotice.textContent='';cartManual.hidden=true;
+  if(!cartText){cartWA.removeAttribute('href');return;}
+  var link=wa(cartText), long=link.length>7000;
+  cartWA.href=long?'https://wa.me/'+WA:link;
+  if(long)cartNotice.textContent='الطلب طويل. انسخه الأول، وافتح واتساب والصقه في المحادثة.';
+}
+function makeEl(tag,cl,str){var e=document.createElement(tag);if(cl)e.className=cl;if(str)e.textContent=str;return e;}
+function renderShopCart(){
+  var t=shopCartTotals(cartLines), has=cartLines.length>0;
+  document.getElementById('cart-head-count').textContent=txNum.format(t.groups);
+  document.getElementById('cart-float-count').textContent=txNum.format(t.groups);
+  document.getElementById('cart-empty').hidden=has;
+  document.getElementById('cart-filled').hidden=!has;
+  cartRows.textContent='';
+  cartLines.forEach(function(o,index){
+    var p=pricedGroup(o.k)[o.i],row=makeEl('article','cart-row'),body=makeEl('div');
+    body.appendChild(makeEl('h3','',p.label));
+    body.appendChild(makeEl('p','',(o.code?'كود التصميم: '+o.code+' · ':'')+money(Math.round(p.price*100)*o.n)));
+    var label=makeEl('label','cart-qty','الكمية'),qty=makeEl('input');qty.type='number';qty.min=1;qty.max=1000;qty.step=1;qty.value=o.n;qty.inputMode='numeric';
+    qty.addEventListener('change',function(){var n=qty.valueAsNumber;if(!Number.isInteger(n)||n<1||n>1000){qty.value=o.n;cartNotice.textContent='الكمية من ١ إلى ١٠٠٠.';return;}o.n=n;saveShopCart();renderShopCart();});
+    label.appendChild(qty);body.appendChild(label);row.appendChild(body);
+    var rm=makeEl('button','shop-btn','احذف');rm.type='button';rm.setAttribute('aria-label','احذف '+p.label);
+    rm.addEventListener('click',function(){cartLines.splice(index,1);saveShopCart();renderShopCart();});row.appendChild(rm);
+    cartRows.appendChild(row);
+  });
+  document.getElementById('cart-subtotal').textContent=money(t.subtotal);
+  document.getElementById('cart-rate').textContent='خصم '+txNum.format(t.rate)+'٪';
+  document.getElementById('cart-discount').textContent=money(t.discount);
+  document.getElementById('cart-total').textContent=money(t.total);
+  updateCartLink();
+}
+function openShopCart(){renderShopCart();if(!cartDialog.open)cartDialog.showModal();}
+document.getElementById('cart-open').addEventListener('click',openShopCart);
+document.getElementById('cart-float').addEventListener('click',openShopCart);
+document.getElementById('cart-add').addEventListener('click',function(){
+  var msg=addShopLine({k:quoteCategory,i:packIndex,n:pillowQty.valueAsNumber,code:selectedPillow&&selectedPillow.code,name:selectedPillow&&selectedPillow.name});
+  cartAddStatus.textContent=msg||'اتضاف للسلة.';
+});
+cartCity.addEventListener('input',updateCartLink);cartMemo.addEventListener('input',updateCartLink);
+document.getElementById('cart-copy').addEventListener('click',async function(){
+  if(!cartText)return;
+  try{await navigator.clipboard.writeText(cartText);cartNotice.textContent='اتنسخ نص الطلب.';}
+  catch(e){cartManual.hidden=false;cartManual.value=cartText;cartManual.focus();cartManual.select();cartNotice.textContent='انسخ نص الطلب من الخانة.';}
+});
+window.addEventListener('storage',function(e){if(e.key===SHOP_CART_KEY){cartLines=loadShopCart();renderShopCart();}});
+cartLines=loadShopCart();renderShopCart();
+
+var policyDialog=document.getElementById('shop-policy');
+function shopPolicy(k){
+  document.querySelectorAll('[data-policy-tab]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.policyTab===k));});
+  document.querySelectorAll('[data-policy-copy]').forEach(function(p){p.hidden=p.dataset.policyCopy!==k;});
+}
+document.querySelectorAll('[data-policy-open]').forEach(function(b){b.addEventListener('click',function(){shopPolicy(b.dataset.policyOpen);if(!policyDialog.open)policyDialog.showModal();});});
+document.querySelectorAll('[data-policy-tab]').forEach(function(b){b.addEventListener('click',function(){shopPolicy(b.dataset.policyTab);});});
+function offerClock(now,images){
+  var slot=Math.floor(now/SHOP_WINDOW);
+  return {slot:slot,index:slot%images,hours:Math.ceil(((slot+1)*SHOP_WINDOW-now)/SHOP_HOUR)};
+}
+function updateOffer(){
+  var o=offerClock(Date.now(),SHOP_PROMO.photos.length);
+  if(o.slot!==lastPromoSlot){cartPromoImage.src=SHOP_PROMO.photos[o.index];lastPromoSlot=o.slot;}
+  document.getElementById('promo-hours').textContent=txNum.format(o.hours);
+}
+updateOffer();
+setInterval(updateOffer,15000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)updateOffer();});
 
 function fx(d){
   if(reduce||!matchMedia('(hover:hover)').matches)return;var raf=0;
@@ -304,7 +496,7 @@ function section(k){
     b.onclick=function(){page=p;section(k);window.scrollTo({top:document.querySelector('.bar').offsetTop,behavior:reduce?'auto':'smooth'})};pr.appendChild(b)})(p)}
 function route(){
   var k=location.hash.replace('#',''),next=cat(k)?k:'';
-  if(next!==cur){selectedPillow=null;if(next&&SALE_PACKS[next]){quoteCategory='';setupQuote(next);}else pillowBox.hidden=true;}
+  if(next!==cur){selectedPillow=null;cartAddStatus.textContent='';if(next&&SALE_PACKS[next]){quoteCategory='';setupQuote(next);}else pillowBox.hidden=true;}
   cur=next;
   document.getElementById('home').style.display=cur?'none':'block';
   document.getElementById('sec').style.display=cur?'block':'none';
