@@ -7,7 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TEXTILE PRINT | طباعة الأقمشة</title>
 <meta name="description" content="TEXTILE PRINT - أغطية وسائد، ستائر، مفارش، رنرز، سجاد فرو، ساعات مطبوعة وتابستري بمقاسات مخصوصة.">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.toggle('catalog',/^#(pillows|duvet|curtains|tablecloths|runners|rugs|clocks|tapestry)$/.test(location.hash));</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#f3f6f7;--card:#fff;--ink:#263238;--muted:#5d6b73;--tq:#17a99f;--tq2:#0e8379;--line:#d8e1e4;--dark:#263238}
 @media (prefers-color-scheme:dark){:root{--bg:#1b2327;--card:#242f35;--ink:#eef3f4;--muted:#a8b6bc;--line:#34444b;--dark:#12191c}}
@@ -24,7 +26,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:1rem;pa
 .wa{background:var(--tq);color:#fff;text-decoration:none;padding:.55rem 1.2rem;border-radius:999px;font-weight:800;border:0;font-family:inherit;font-size:1rem;cursor:pointer;display:inline-block;transition:transform .35s,background .35s}
 .wa:hover{background:var(--tq2);transform:translateY(-2px)}
 /* hero */
-.hero{position:relative;min-height:clamp(440px,60vw,780px);display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff;padding:3rem 6vw 3.2rem;background:#263238 url(images/site/hero.jpg) center/cover no-repeat;overflow:hidden}
+.hero{position:relative;min-height:clamp(440px,60vw,780px);display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff;padding:3rem 6vw 3.2rem;background:#263238 var(--banner,none) center/cover no-repeat;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,34,38,.82) 0%,rgba(24,34,38,.35) 45%,rgba(24,34,38,0) 75%)}
 .hero>div{position:relative;max-width:900px}
 .hero h1{font-family:'Montserrat',sans-serif;direction:ltr;font-size:clamp(1.9rem,5.2vw,3.6rem);margin:0 0 .5rem;font-weight:800;line-height:1.2;text-shadow:0 3px 18px rgba(0,0,0,.45)}
@@ -180,13 +182,18 @@ footer a{color:#5fe3d8}
 .c .product-order .wa{margin:0;background:#0b726a;color:#fff}
 .product-order .cart-status:empty{display:none}
 @media(max-width:600px){#pg{grid-template-columns:minmax(0,1fr)}}
+.catalog .hero{display:none}
+.hero h1 .w,.hero p,.hero .wa{animation:none;opacity:1;transform:none;filter:none}
+.grid .c:not(.tilt){opacity:1;transform:none;transition-delay:0s!important}
+#pg .ph{aspect-ratio:1;background:var(--bg)}
+#pg .ph img{object-fit:contain}
 </style>
 </head>
 <body>
 <div class="ticker"><span>تصميمات مطبوعة على القماش • اغطية وسائد • اغطية لحافات • ستائر • مفارش • رنرز • سجاد فرو • ساعات مطبوعة • تابستري • اطلب مقاسك الخاص دلوقتي</span></div>
 <header>
   <div class="logo" id="lt" onclick="go('')">TEXTILE <b>PRINT</b></div>
-  <img id="lg" src="images/site/logo.png" alt="TEXTILE PRINT" onclick="go('')" onload="this.style.display='block';document.getElementById('lt').style.display='none'" onerror="this.remove()">
+  <img id="lg" alt="TEXTILE PRINT" onclick="go('')" onload="this.style.display='block';document.getElementById('lt').style.display='none'" onerror="this.remove()">
   <div class="shop-head-actions"><button class="shop-btn" id="cart-open" type="button">السلة <span class="shop-badge" id="cart-head-count">٠</span></button><a class="wa" href="https://wa.me/201276593304" target="_blank" rel="noopener">واتساب</a></div>
 </header>
 <section class="hero" role="img" aria-label="TEXTILE PRINT">
@@ -263,12 +270,15 @@ footer a{color:#5fe3d8}
   <section class="policy-copy" data-policy-copy="returns" hidden><ul><li>لو المنتج وصل تالف، فيه عيب تصنيع، أو مختلف عن المواصفات المتفق عليها، كلمنا على واتساب بصورة المنتج وتفاصيل الطلب علشان نراجع طلب الاستبدال أو الاسترجاع.</li><li>راجع المقاس والتصميم قبل بدء التنفيذ، خصوصًا للطلبات المخصصة. الاستبدال والاسترجاع بيتموا بما يحفظ حقوقك وفق القواعد السارية.</li></ul></section>
 </dialog>
 <div class="lb" id="lb"><img id="li" alt=""></div>
-<script>
-/* قايمة الصور بتتولّد وقت بناء GitHub Pages (Jekyll) من الفولدرات نفسها - مش محتاجة Actions */
-var FILES=[
+<script id="image-list" type="application/json">[
 {%- assign exts = ".jpg,.jpeg,.png,.webp,.JPG,.JPEG,.PNG,.WEBP" | split: "," -%}
-{%- for f in site.static_files -%}{%- if exts contains f.extname -%}"{{ f.path }}",{%- endif -%}{%- endfor -%}
-];
+{%- for f in site.static_files -%}{%- if exts contains f.extname -%}{{ f.path | jsonify }},{%- endif -%}{%- endfor -%}
+null]</script>
+<script>
+var FILES=[];
+try{FILES=JSON.parse(document.getElementById('image-list').textContent).filter(Boolean)}catch(ignore){}
+if(!FILES.length)FILES=["/images/auto/pillows/pillows-001.jpg","/images/auto/pillows/pillows-002.jpg","/images/auto/pillows/pillows-003.jpg","/images/auto/pillows/pillows-004.jpg","/images/auto/duvet/duvet-001.jpg","/images/auto/curtains/curtains-001.jpg","/images/auto/tablecloths/tablecloths-001.jpg","/images/auto/runners/runners-001.jpg","/images/auto/rugs/rugs-001.jpg","/images/auto/clocks/clocks-001.jpg","/images/auto/clocks/clocks-002.jpg","/images/auto/clocks/clocks-003.jpg","/images/auto/clocks/clocks-004.jpg","/images/auto/clocks/clocks-005.jpg","/images/auto/clocks/clocks-006.jpg","/images/auto/clocks/clocks-007.jpg","/images/auto/clocks/clocks-008.jpg","/images/auto/clocks/clocks-009.jpg","/images/auto/clocks/clocks-010.jpg","/images/auto/clocks/clocks-011.jpg","/images/auto/clocks/clocks-012.jpg","/images/auto/clocks/clocks-013.jpg","/images/auto/tapestry/tapestry-001.jpg","/images/site/thumbs/clocks.webp","/images/site/thumbs/curtains-001.webp","/images/site/thumbs/curtains.webp","/images/site/thumbs/duvet-001.webp","/images/site/thumbs/duvet.webp","/images/site/thumbs/hero-1600.webp","/images/site/thumbs/hero-800.webp","/images/site/thumbs/pillows-001.webp","/images/site/thumbs/pillows-002.webp","/images/site/thumbs/pillows-003.webp","/images/site/thumbs/pillows-004.webp","/images/site/thumbs/pillows.webp","/images/site/thumbs/rugs-001.webp","/images/site/thumbs/rugs.webp","/images/site/thumbs/runners-001.webp","/images/site/thumbs/runners.webp","/images/site/thumbs/tablecloths-001.webp","/images/site/thumbs/tablecloths.webp","/images/site/thumbs/tapestry-001.webp","/images/site/thumbs/tapestry.webp"];
+if(FILES.indexOf('/images/site/logo.png')>=0)document.getElementById('lg').src='images/site/logo.png';
 </script>
 <script>
 var WA='201276593304',PER=12;
@@ -284,7 +294,7 @@ var CATS=[
  ["tapestry","تابسترى (معلقات قماش)","معلقات قماش للحيطة","🖼️","g7"]];
 var DATA={},cur='',page=1,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var grid=document.getElementById('grid'),tabs=document.getElementById('tabs'),q=document.getElementById('q');
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+var io={observe:function(card){card.classList.add('in')}};
 function cat(k){return CATS.filter(function(c){return c[0]===k})[0]}
 function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 
@@ -457,16 +467,24 @@ function fx(d){
     d.style.setProperty('--mx',x*100+'%');d.style.setProperty('--my',y*100+'%');d.classList.add('tilt');d.style.transitionDelay='0ms';
     d.style.transform='rotateY('+((x-.5)*-12)+'deg) rotateX('+((y-.5)*12)+'deg) translateY(-4px)'})});
   d.addEventListener('mouseleave',function(){d.style.transform=''})}
+var knownFiles=new Set(FILES),thumbRoot='images/site/thumbs/';
+function thumb(code){
+  var path=thumbRoot+code+'.webp';
+  return knownFiles.has('/'+path)?path:'';
+}
 function home(){
+  var hero=document.querySelector('.hero');
+  var banner=thumb(matchMedia('(max-width:800px)').matches?'hero-800':'hero-1600')||'images/site/hero.jpg';
+  hero.style.setProperty('--banner','url("'+banner+'")');
   var t=q.value.trim(),n=0;grid.innerHTML='';
   CATS.forEach(function(c){
     if(t&&c[1].indexOf(t)<0)return;n++;
     var cnt=(DATA[c[0]]||[]).length,d=document.createElement('div');d.className='c';d.style.transitionDelay=(n*70)+'ms';
-    d.innerHTML='<div class="glow"></div><div class="ph sq '+c[4]+'"><i>'+c[3]+'</i><img loading="lazy" src="images/site/cats/'+c[0]+'.jpg" alt="'+c[1]+'" onerror="this.remove()"></div><h3>'+c[1]+'</h3><p>'+(cnt?cnt+' تصميم':'قريبًا')+' • '+c[2]+(SALE_PACKS[c[0]]?' · من '+money(Math.min.apply(null,SALE_PACKS[c[0]].map(function(p){return p.price;}))*100):c[0]===SHOP_PROMO.category?' · '+money(CLOCK_PRICE)+' قبل الخصم':'')+'</p>';
+    d.innerHTML='<div class="glow"></div><div class="ph sq '+c[4]+'"><i>'+c[3]+'</i><img loading="lazy" src="'+(thumb(c[0])||('images/site/cats/'+c[0]+'.jpg'))+'" decoding="async" alt="'+c[1]+'" onerror="this.remove()"></div><h3>'+c[1]+'</h3><p>'+(cnt?cnt+' تصميم':'قريبًا')+' • '+c[2]+(SALE_PACKS[c[0]]?' · من '+money(Math.min.apply(null,SALE_PACKS[c[0]].map(function(p){return p.price;}))*100):c[0]===SHOP_PROMO.category?' · '+money(CLOCK_PRICE)+' قبل الخصم':'')+'</p>';
     var browse=document.createElement('button');
     browse.type='button';browse.className='shop-btn cat-browse';browse.textContent='تصفّح القسم';
     browse.setAttribute('aria-label','تصفّح قسم '+c[1]);
-    function showCategory(){go(c[0]);requestAnimationFrame(function(){document.getElementById('cats').scrollIntoView({block:'start'});});}
+    function showCategory(){go(c[0]);}
     browse.addEventListener('click',function(e){e.stopPropagation();showCategory();});
     d.appendChild(browse);d.onclick=showCategory;fx(d);grid.appendChild(d);io.observe(d)});
   document.getElementById('empty').style.display=n?'none':'block'}
@@ -570,7 +588,13 @@ function section(k){
     var glow=productEl('div','glow');d.appendChild(glow);
     if(it.num===top&&it.num>0)d.appendChild(productEl('span','badge','جديد'));
     var pic=productEl('button','ph g2');pic.type='button';pic.style.cssText='display:block;width:100%;border:0;padding:0;cursor:zoom-in';pic.setAttribute('aria-label','كبّر صورة '+name);
-    var im=document.createElement('img');im.loading='lazy';im.src=src;im.alt=name;pic.appendChild(im);d.appendChild(pic);
+    var im=document.createElement('img');var deal=k==='clocks'&&SHOP_PROMO.photos.find(function(photo){return photo.code===code;});
+    var preview=thumb(code)||(deal&&deal.src);
+    im.loading=i<2?'eager':'lazy';
+    if(i===0&&k!=='clocks')im.fetchPriority='high';
+    im.decoding='async';
+    if(preview)im.onerror=function(){im.onerror=null;im.src=src;};
+    im.src=preview||src;im.alt=name;pic.appendChild(im);d.appendChild(pic);
     pic.addEventListener('click',function(){document.getElementById('li').src=src;document.getElementById('lb').classList.add('on')});
     d.appendChild(productEl('h3','',name));if(it.desc)d.appendChild(productEl('p','',it.desc));
     d.appendChild(productOrder(k,c[1],code,name));
@@ -581,6 +605,9 @@ function section(k){
 function route(){
   var k=location.hash.replace('#',''),next=cat(k)?k:'';
   cur=next;
+  document.documentElement.classList.toggle('catalog',!!cur);
+  cartPromoImage.loading=cur==='clocks'?'eager':'lazy';
+  cartPromoImage.fetchPriority=cur==='clocks'?'high':'low';
   document.getElementById('home').style.display=cur?'none':'block';
   document.getElementById('sec').style.display=cur?'block':'none';
   [].forEach.call(tabs.children,function(b){b.classList.toggle('on',b.dataset.k===cur)});
@@ -589,7 +616,7 @@ function route(){
   clockFlash.hidden=!!cur&&cur!==SHOP_PROMO.category;
   document.getElementById('clock-custom-order').hidden=cur!==SHOP_PROMO.category;
   if(!clockFlash.hidden)updateOffer();
-  if(cur){page=1;section(cur)}else{home()}}
+  if(cur){page=1;section(cur);window.scrollTo({top:0,behavior:'instant'})}else{home()}}
 function go(k){if(location.hash.replace('#','')===k){route()}else{location.hash=k||'';if(!k&&!location.hash)route()}
   if(!k)history.replaceState(null,'',location.pathname+location.search)}
 window.addEventListener('hashchange',route);
@@ -598,7 +625,7 @@ window.addEventListener('hashchange',route);
   b.onclick=function(){go(n[0]);if(n[0]==='')document.getElementById('cats').scrollIntoView()};tabs.appendChild(b)});
 q.oninput=function(){if(cur)go('');home()};
 document.getElementById('lb').onclick=function(){this.classList.remove('on')};
-function fromFiles(){var out={},all=(typeof FILES!=='undefined'&&FILES)||[];
+function fromFiles(){var out={},all=FILES.filter(function(p){return !p.startsWith('/images/site/')});
   CATS.forEach(function(c){var k=c[0],re=new RegExp('^'+k+'-(\\d+)\\.(jpe?g|png|webp)$','i'),seen={};
     all.forEach(function(p){if(p.indexOf('/images/site/')===0)return;
       var n=p.split('/').pop(),m=re.exec(n);if(!m)return;
@@ -609,12 +636,12 @@ function fromFiles(){var out={},all=(typeof FILES!=='undefined'&&FILES)||[];
 function count(o){var t=0;for(var k in o)t+=o[k].length;return t}
 DATA=fromFiles();
 /* العناوين/الوصف الاختيارية (ملفات txt) من index.json - لو فشل التحميل الصور تفضل ظاهرة */
-fetch('images/index.json?v='+Date.now()).then(function(r){return r.json()}).then(function(j){
+if(location.protocol!=='file:'&&window.fetch)fetch('images/index.json').then(function(r){return r.json()}).then(function(j){
   if(!count(DATA)){DATA=j;route();return}
-  var hit=false;for(var k in DATA)DATA[k].forEach(function(it){((j[k]||[]).filter(function(x){return x.file===it.file})).forEach(function(x){if(x.title||x.desc){it.title=x.title;it.desc=x.desc;hit=true}})});
-  if(hit)route()}).catch(function(){});
+  var hit=false;for(var k in DATA){var descriptions=new Map((j[k]||[]).map(function(x){return [x.file,x]}));DATA[k].forEach(function(it){var x=descriptions.get(it.file);if(x&&(x.title||x.desc)){it.title=x.title;it.desc=x.desc;hit=true}})}
+  if(hit){if(cur)section(cur);else home()}}).catch(function(){});
 route();
-if(cur==='clocks')requestAnimationFrame(function(){document.getElementById('cats').scrollIntoView();});
+
 </script>
 </body>
 </html>
