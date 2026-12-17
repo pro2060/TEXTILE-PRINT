@@ -391,7 +391,7 @@ function makeCartText(){
   var t=shopCartTotals(cartLines);
   var a=['طلب من TEXTILE PRINT'];
   cartLines.forEach(function(o,i){
-    var p=pricedGroup(o.k)[o.i], code=o.code||o.name;
+    var p=pricedGroup(o.k)[o.i], code=[o.name,o.code].filter(Boolean).join(' · ');
     a.push((i+1)+') '+p.label+' × '+o.n+' = '+money(Math.round(p.price*100)*o.n)+(code?' | تصميم: '+code:''));
   });
   a.push('إجمالي أسعار المنتجات بدون الشحن: '+money(t.total));
@@ -419,7 +419,7 @@ function renderShopCart(){
   cartRows.textContent='';
   cartLines.forEach(function(o,index){
     var p=pricedGroup(o.k)[o.i],row=makeEl('article','cart-row'),body=makeEl('div');
-    body.appendChild(makeEl('h3','',p.label));
+    body.appendChild(makeEl('h3','',o.name?o.name+' · '+p.label:p.label));
     body.appendChild(makeEl('p','',(o.code?'كود التصميم: '+o.code+' · ':'')+money(Math.round(p.price*100)*o.n)));
     var label=makeEl('label','cart-qty','الكمية'),qty=makeEl('input');qty.type='number';qty.min=1;qty.max=1000;qty.step=1;qty.value=o.n;qty.inputMode='numeric';
     qty.addEventListener('change',function(){var n=qty.valueAsNumber;if(!Number.isInteger(n)||n<1||n>1000){qty.value=o.n;cartNotice.textContent='الكمية من ١ إلى ١٠٠٠.';return;}o.n=n;saveShopCart();renderShopCart();});
